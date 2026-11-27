@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — Peer-Multiple Board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Pre-token protocols, priced by their tokenised peers and ranked by implied value.</p>
+    </div>
+    <div class="mast-meta" id="mast-meta"></div>
+  </div>
+</header>
+
+<section class="method">
+  <h2>How a row is priced</h2>
+  <p>
+    <strong>Implied value = TVL &times; peer multiple &times; momentum &times; maturity.</strong>
+    The peer multiple is what the market already pays for one TVL dollar in the protocol's own
+    category: the median market-cap-to-TVL ratio of that category's tokenised protocols, shrunk
+    toward the market-wide median in log space so a thin category cannot be priced off one
+    extreme peer. Momentum reads the seven-day TVL change; maturity reads how long the protocol
+    has run with no token. Protocols whose token already trades are never ranked here &mdash;
+    they are the peers, kept under <em>Already trading</em>. An implied value is this model's
+    claim about what a token would be worth if the record stayed as it is, never a promise that
+    a token will launch.
+  </p>
+</section>
+
+<nav class="tabs">
+  <button id="tab-board" class="tab active" type="button">Pre-token board</button>
+  <button id="tab-live" class="tab" type="button">Already trading</button>
+</nav>
+
+<section id="board-view">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name or category" autocomplete="off">
+    <select id="f-category"><option value="all">All categories</option></select>
+    <select id="f-chain"><option value="all">All chains</option></select>
+    <label class="check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="board-wrap">
+    <table id="board-table">
+      <thead>
+        <tr>
+          <th data-sort="rank" class="num">Rank</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th>Chains</th>
+          <th data-sort="tvl" class="num">TVL</th>
+          <th data-sort="change" class="num">7d %</th>
+          <th data-sort="age" class="num">Age</th>
+          <th data-sort="multiple" class="num">Peer &times;</th>
+          <th data-sort="implied" class="num">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <aside id="detail" class="detail empty">
+      <p class="detail-hint">Select a protocol to see its score breakdown and farm plan.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="live-view" hidden>
+  <p class="live-note">
+    These protocols already have a token. The radar never ranks them; they are the reference set
+    whose market caps price the board. Their multiple is their own market cap divided by TVL.
+  </p>
+  <table id="live-table">
+    <thead>
+      <tr><th>Protocol</th><th>Symbol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Own &times;</th></tr>
+    </thead>
+    <tbody id="live-body"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p id="foot-note"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
